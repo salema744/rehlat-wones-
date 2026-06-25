@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة ونس – هيكل المنهج</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #F0F4F1; direction: rtl; }
+  .header { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 60%, #52796F 100%); color: #fff; padding: 2rem 1.5rem 1.5rem; text-align: center; }
+  .header h1 { font-size: 1.8rem; font-weight: 800; }
+  .header p { opacity: 0.85; font-size: 0.9rem; margin-top: 0.4rem; }
+  .header-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+  .badge { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 0.35rem 0.8rem; font-size: 0.8rem; }
+  .level-bar { background: #fff; padding: 1rem; border-bottom: 1px solid #E0E0E0; overflow-x: auto; }
+  .level-btns { display: flex; gap: 0.5rem; min-width: max-content; justify-content: center; margin: 0 auto; }
+  .level-btn { border: none; cursor: pointer; border-radius: 10px; padding: 0.6rem 0.9rem; font-weight: 700; font-size: 0.82rem; transition: all 0.2s; min-width: 72px; background: #F5F5F5; color: #555; font-family: inherit; }
+  .level-btn .emoji { font-size: 1.2rem; display: block; }
+  .content { padding: 1rem; }
+  .level-card { border-radius: 14px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+  .level-card h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .level-card .sub { font-size: 0.78rem; opacity: 0.85; }
+  .level-card .desc { font-size: 0.83rem; margin: 0.4rem 0 0.3rem; }
+  .level-card .egypt { font-size: 0.78rem; opacity: 0.85; }
+  .tabs { display: flex; gap: 0.4rem; background: #fff; border-radius: 12px; padding: 0.3rem; margin-bottom: 1rem; }
+  .tab-btn { flex: 1; border: none; cursor: pointer; border-radius: 9px; padding: 0.55rem; font-weight: 600; font-size: 0.82rem; transition: all 0.2s; background: transparent; color: #555; font-family: inherit; }
+  .skill-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 0.6rem; }
+  .skill-header { width: 100%; border: none; cursor: pointer; padding: 0.85rem 1.1rem; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; font-family: inherit; transition: background 0.2s; }
+  .skill-header span { font-weight: 700; font-size: 0.9rem; color: #1B4332; }
+  .skill-arrow { color: #888; font-size: 0.85rem; }
+  .skill-body { padding: 0.7rem 1.1rem 1rem; display: none; }
+  .skill-body.open { display: block; }
+  .skill-item { display: flex; gap: 0.5rem; margin-bottom: 0.45rem; align-items: flex-start; font-size: 0.84rem; color: #333; }
+  .skill-dot { color: #52796F; font-weight: 700; flex-shrink: 0; }
+  .egypt-item { background: #E8F5E9; border-radius: 4px; padding: 0.2rem 0.5rem; font-weight: 700; color: #1B4332; }
+  .month-card { background: #fff; border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 0.6rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .month-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+  .month-num { border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+  .month-name { font-weight: 700; color: #1B4332; font-size: 0.9rem; }
+  .month-theme { color: #52796F; font-size: 0.85rem; font-weight: 600; margin-right: 0.3rem; }
+  .month-tags { display: flex; flex-direction: column; gap: 0.3rem; }
+  .tag { display: flex; gap: 0.4rem; align-items: flex-start; }
+  .tag-label { border-radius: 4px; padding: 0.1rem 0.45rem; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+  .tag-lang { background: #B7E4C7; color: #1B4332; }
+  .tag-psych { background: #FFDDD2; color: #8B2500; }
+  .tag-text { font-size: 0.81rem; color: #333; }
+  .footer { text-align: center; padding: 1.5rem; color: #888; font-size: 0.78rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="font-size:1.8rem">🌿</div>
+  <h1>رحلة ونس</h1>
+  <p>هيكل المنهج حسب المستويات السبعة • مرجع المنهج المصري</p>
+  <div class="header-badges">
+    <span class="badge">📅 أغسطس 2026 – مايو 2027</span>
+    <span class="badge">📚 8 حصص / شهر</span>
+    <span class="badge">⏱️ 60 دقيقة</span>
+    <span class="badge">🌍 7 مستويات</span>
+  </div>
+</div>
+
+<div class="level-bar">
+  <div class="level-btns" id="levelBtns"></div>
+</div>
+
+<div class="content">
+  <div id="levelCard" class="level-card"></div>
+  <div class="tabs" id="tabsRow"></div>
+  <div id="skillsPanel"></div>
+  <div id="monthlyPanel" class="hidden"></div>
+</div>
+
+<div class="footer">
+  <p>رحلة ونس • سالمة سيد 🌿</p>
+  <p style="color:#95D5B2;margin-top:0.2rem">المنهج حسب المستويات – الإصدار الثاني</p>
+</div>
+
+<script>
+const levels = [
+  {
+    id:"KG", name:"روضة", subtitle:"Starter", emoji:"🌱", color:"#74C69D", dark:"#1B4332",
+    equiv:"يعادل ما قبل الصف الأول",
+    desc:"الطفل لا يعرف الحروف العربية بعد أو يعرف القليل جداً",
+    egyptRef:"تهيئة لغوية — ما قبل المنهج الرسمي",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["التعرف على أصوات الحروف الهجائية المنفردة","الاستجابة لتعليمات بسيطة بالعربية (قف، اجلس، انظر)","سماع قصص قصيرة جداً وفهم الفكرة الرئيسية","التمييز بين الأصوات المتشابهة (ب/ت، س/ش)"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["التحية والوداع (السلام عليكم / مع السلامة)","تسمية الأشياء المألوفة (كتاب، قلم، كرة)","الأرقام من ١ إلى ١٠ شفهياً","الألوان الأساسية الستة","أفراد الأسرة (ماما، بابا، أخي، أختي)"]},
+      reading:{label:"القراءة",icon:"📖",items:["التعرف البصري على الحروف الهجائية الـ٢٨ في صورتها المنفردة","ربط الحرف بصوته (الحرف وصوته الأساسي)","التمييز بين الحروف المتشابهة في الشكل (ب/ت/ث، ح/ج/خ)","قراءة كلمات من مقطعين مشكّلة (بَيت، كِتاب)"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["رسم الحروف الهجائية المنفردة (نسخ)","الكتابة من اليمين لليسار","كتابة اسم الطفل بالعربية","نسخ كلمات بسيطة من ٣-٤ حروف"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الحركات الأساسية: الفتحة والضمة والكسرة","التعريف بـ (ال) بشكل ضمني وتطبيقي","المفرد والجمع في كلمات يومية (كتاب/كتب، قلم/أقلام)"]},
+      vocab:{label:"المفردات",icon:"💬",items:["أعضاء الجسم الأساسية (٨-١٠ كلمات)","الحيوانات الأليفة الشائعة","الفواكه والخضروات الشائعة","الأدوات المدرسية","مفردات البيئة المباشرة (٥٠ كلمة مستهدفة)"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["التعرف على المشاعر الأساسية الأربع (سعيد، حزين، خائف، غاضب)","التعبير عن المشاعر بكلمة واحدة","قيمة: المشاركة مع الآخرين","قيمة إسلامية: البسملة والحمدلة"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"أنا وحروفي",lang:"الحروف أ-ح + مشكّلة بالفتح",psych:"مشاعري"},
+      {m:"سبتمبر",theme:"ألوان وأرقام",lang:"الحروف خ-ص + أرقام ١-١٠",psych:"أنا أستطيع"},
+      {m:"أكتوبر",theme:"بيتي",lang:"الحروف ض-ف + كلمات البيت",psych:"الأمان"},
+      {m:"نوفمبر",theme:"أسرتي",lang:"الحروف ق-ن + أفراد الأسرة",psych:"المشاركة"},
+      {m:"ديسمبر",theme:"أصدقائي",lang:"الحروف هـ-ي + التحية",psych:"الصداقة"},
+      {m:"يناير",theme:"جسدي",lang:"الحروف كاملة + أعضاء الجسم",psych:"الاعتناء بنفسي"},
+      {m:"فبراير",theme:"طعامي",lang:"قراءة كلمات مشكّلة (٣ حروف)",psych:"الامتنان"},
+      {m:"مارس",theme:"حيواناتي",lang:"كلمات من مقطعين + الجمع البسيط",psych:"الرحمة بالحيوانات"},
+      {m:"أبريل",theme:"ألعابي",lang:"مراجعة الحروف + نسخ جمل قصيرة",psych:"إدارة الوقت ببساطة"},
+      {m:"مايو",theme:"رحلتي",lang:"قراءة وكتابة ١٠ كلمات حرة",psych:"أنا فخور بنفسي"}
+    ]
+  },
+  {
+    id:"G1", name:"أول", subtitle:"Beginner 1", emoji:"🌿", color:"#52B788", dark:"#1B4332",
+    equiv:"يعادل مستوى الصف الأول الابتدائي",
+    desc:"الطفل يعرف الحروف ويقرأ كلمات بسيطة لكن لا يقرأ جملاً",
+    egyptRef:"منهج الصف الأول — القراءة والكتابة الأولى",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["فهم جمل قصيرة من ٣-٤ كلمات","الاستماع لنص قصير (٥-٧ جمل) وتحديد الشخصيات والحدث","التمييز بين المذكر والمؤنث شفهياً","تنفيذ تسلسل تعليمات (افعل كذا ثم كذا)"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["التعريف بالنفس في جملة كاملة (أنا اسمي... عمري... أسكن في...)","وصف صورة بسيطة بجملتين","طرح أسئلة بسيطة (ما هذا؟ من هذا؟ أين...؟)","حفظ وإلقاء أغنية أو نص قصير"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة الكلمات بالحركات القصيرة والطويلة (مدّ الألف والواو والياء)","قراءة الكلمات المنوّنة","قراءة جمل قصيرة من ٣-٥ كلمات مشكّلة","قراءة نص من ٣-٤ جمل بطلاقة نسبية","✦ نصوص المنهج المصري (الصف الأول): نفس المهارات بنصوص برنامجنا"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["كتابة الحروف في أشكالها المختلفة (أول / وسط / آخر الكلمة)","كتابة كلمات من ٣-٥ حروف من الذاكرة","نسخ جملة قصيرة بخط واضح","إملاء منقول (نقل جمل من السبورة)"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الحركات الطويلة (المد بالألف والواو والياء)","التنوين (تنوين الفتح فقط في البداية)","الجملة الاسمية البسيطة (المبتدأ والخبر تطبيقياً)","ضمائر: أنا، أنتَ، أنتِ، هو، هي"]},
+      vocab:{label:"المفردات",icon:"💬",items:["المدرسة وأدواتها (١٥ كلمة)","الطعام والشراب (١٥ كلمة)","الطبيعة والحيوانات (١٥ كلمة)","الأفعال اليومية (أكل، شرب، نام، لعب...)","مفردات مستهدفة: ١٢٠ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["التعبير عن المشاعر في جملة (أنا أشعر بـ...)","التمييز بين المشاعر الإيجابية والسلبية","قيمة: الصدق في الكلام","قيمة إسلامية: بر الوالدين بالكلام الطيب"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"أنا ولغتي",lang:"الحروف المتصلة + المد الثلاثي",psych:"هويتي ولغاتي"},
+      {m:"سبتمبر",theme:"يومي في المدرسة",lang:"جمل (أنا + فعل) + أدوات المدرسة",psych:"الصداقة والتعاون"},
+      {m:"أكتوبر",theme:"بيتنا الجميل",lang:"الجملة الاسمية + غرف البيت",psych:"الأمان والانتماء"},
+      {m:"نوفمبر",theme:"أسرتي وجذوري",lang:"ضمائر المفرد + وصف الأسرة",psych:"الهوية والجذور"},
+      {m:"ديسمبر",theme:"الطعام الصحي",lang:"المذكر والمؤنث في الكلمات",psych:"الاعتناء بجسدي"},
+      {m:"يناير",theme:"في السوق",lang:"التنوين + الأعداد ١-٢٠",psych:"الأمانة"},
+      {m:"فبراير",theme:"الطبيعة والفصول",lang:"قراءة نص ٤ جمل + الصفة",psych:"الشكر والتأمل"},
+      {m:"مارس",theme:"مهنتي المفضلة",lang:"جمل السؤال (ما؟ من؟ أين؟)",psych:"أحلامي ومستقبلي"},
+      {m:"أبريل",theme:"العالم من حولي",lang:"قراءة نص + إملاء منقول",psych:"احترام الاختلاف"},
+      {m:"مايو",theme:"رحلتي",lang:"مشروع: كتاب صغير أكتبه بنفسي",psych:"تقدير الذات"}
+    ]
+  },
+  {
+    id:"G2", name:"ثاني", subtitle:"Beginner 2", emoji:"🌾", color:"#40916C", dark:"#fff",
+    equiv:"يعادل مستوى الصف الثاني الابتدائي",
+    desc:"الطفل يقرأ جملاً بسيطة ويكتب لكن ببطء وبأخطاء",
+    egyptRef:"منهج الصف الثاني — القراءة الطلقة والإملاء",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["فهم نص مسموع من ٥-٨ جمل وتحديد الفكرة الرئيسية","إجابة أسئلة عن نص مسموع (من؟ ماذا؟ أين؟)","التمييز بين الجمل الخبرية والاستفهامية سماعياً","الاستماع لحوار قصير وتمثيله"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["وصف صورة في ٣-٤ جمل","إجراء حوار قصير من ٤-٦ أسطر","إعادة سرد قصة قصيرة بكلماتهم","التعبير عن الرأي ببساطة (أنا أحب... لأن...)"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة نص من ٦-٨ جمل بطلاقة","فهم المقروء: إجابة ٣ أسئلة عن النص","قراءة نصوص بدون شكل جزئي","✦ نصوص المنهج المصري (الصف الثاني): قصص ونصوص قيمية بنفس المهارات"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["إملاء استماعي لكلمات مفردة","كتابة جملة كاملة من الذاكرة","كتابة ٣ جمل بالاستعانة بصورة","الكتابة بخط النسخ بشكل واضح ومنتظم"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الجملة الفعلية البسيطة (فعل + فاعل)","علامات الترقيم الأساسية (النقطة، الفاصلة، علامة الاستفهام)","التنوين الثلاثة","جمع المذكر السالم وجمع المؤنث السالم تطبيقياً"]},
+      vocab:{label:"المفردات",icon:"💬",items:["المهن والأدوار الاجتماعية (٢٠ كلمة)","الأفعال الحركية والوجدانية","الأضداد الشائعة (كبير/صغير، سريع/بطيء...)","مفردات مستهدفة: ٢٠٠ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["التعبير عن المشاعر في جملة كاملة مع سبب","إدارة الغضب: أدوات بسيطة","قيمة: التعاون وحل الخلافات بالكلام","قيمة إسلامية: الصلاة وأهميتها"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"عالمي باللغتين",lang:"مراجعة + الجملة الفعلية",psych:"ثنائية اللغة قوة"},
+      {m:"سبتمبر",theme:"في المدينة",lang:"المهن + جملة فعلية + ترقيم",psych:"دوري في المجتمع"},
+      {m:"أكتوبر",theme:"قصص وحكايات",lang:"قراءة نص + فهم المقروء",psych:"التعاطف مع الشخصيات"},
+      {m:"نوفمبر",theme:"الأسرة والجيران",lang:"جمع المذكر والمؤنث السالم",psych:"حسن الجوار"},
+      {m:"ديسمبر",theme:"الفصول والطبيعة",lang:"الأضداد + الصفة والموصوف",psych:"الشكر على النعم"},
+      {m:"يناير",theme:"سأكون...",lang:"المستقبل بـ(سـ / سوف) تطبيقياً",psych:"وضع الأهداف"},
+      {m:"فبراير",theme:"مشاعري في قصة",lang:"كتابة ٣ جمل عن تجربة شخصية",psych:"التعبير الإبداعي عن المشاعر"},
+      {m:"مارس",theme:"ديني وقيمي",lang:"نصوص قيمية + إملاء استماعي",psych:"قيم الإسلام في حياتي"},
+      {m:"أبريل",theme:"أقرأ وأفهم",lang:"نص ٨ جمل + ٤ أسئلة فهم",psych:"إدارة الوقت"},
+      {m:"مايو",theme:"رحلتي",lang:"مشروع: قصة من ٥ جمل أكتبها وأرسمها",psych:"نمو ملحوظ – أنا متطور!"}
+    ]
+  },
+  {
+    id:"G3", name:"ثالث", subtitle:"Elementary", emoji:"🌻", color:"#2D6A4F", dark:"#fff",
+    equiv:"يعادل مستوى الصف الثالث الابتدائي",
+    desc:"الطفل يقرأ ويكتب بشكل مقبول ويحتاج تطوير الطلاقة والتعبير",
+    egyptRef:"منهج الصف الثالث — التعبير الشفهي والكتابي",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["فهم نص مسموع من ١٠-١٢ جملة","استخلاص الفكرة الرئيسية والأفكار الفرعية","إجابة ٥ أسئلة عن نص مسموع","الاستماع النقدي البسيط (ما الذي أعجبك؟ لماذا؟)"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["عرض شفهي قصير (دقيقة كاملة) عن موضوع محدد","المشاركة في نقاش جماعي باحترام","سرد قصة كاملة بداية وحدث ونهاية","التعبير عن الرأي والتعليل (أعتقد... لأن...)"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة نص من فقرتين بطلاقة","فهم المقروء: سؤال الاستنتاج البسيط","قراءة نصوص بدون شكل كلي","✦ نصوص المنهج المصري (الصف الثالث): نصوص تعبيرية وقصصية بمهاراتنا"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["كتابة فقرة قصيرة (٥-٦ جمل) بأفكار متصلة","الإملاء الاستماعي لجمل كاملة","الكتابة الإبداعية: إكمال قصة ناقصة","استخدام أدوات الربط (ثم، لأن، لكن، و)"]},
+      grammar:{label:"القواعد",icon:"📝",items:["المبتدأ والخبر (تطبيق ومفهوم)","الفعل الماضي والمضارع والأمر","المذكر والمؤنث في الجملة","جمع التكسير الشائع"]},
+      vocab:{label:"المفردات",icon:"💬",items:["أدوات الربط والتعبير (١٥ أداة)","مفردات المشاعر والأحاسيس (٢٥ كلمة)","كلمات السياق الاجتماعي والثقافي","مفردات مستهدفة: ٣٠٠ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["تمييز المشاعر المعقدة (الإحراج، الغيرة، الفخر)","مهارة: الاستماع الحقيقي للآخر","قيمة: الصبر والمثابرة","قيمة إسلامية: الأمانة والوفاء بالوعد"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"قصتي أنا",lang:"الفعل الماضي + كتابة فقرة",psych:"حكايتي وهويتي"},
+      {m:"سبتمبر",theme:"المجتمع والتنوع",lang:"الفعل المضارع + الوصف",psych:"احترام الاختلاف"},
+      {m:"أكتوبر",theme:"أقرأ وأستنتج",lang:"فهم المقروء + الاستنتاج",psych:"التفكير قبل الحكم"},
+      {m:"نوفمبر",theme:"مشاعري الكبيرة",lang:"المشاعر في الكتابة + أدوات الربط",psych:"المشاعر المعقدة"},
+      {m:"ديسمبر",theme:"بطلي المفضل",lang:"جمع التكسير + وصف شخصية",psych:"القدوة والمثل الأعلى"},
+      {m:"يناير",theme:"الوقت ثمين",lang:"الفعل الأمر + الجملة الطلبية",psych:"إدارة الوقت"},
+      {m:"فبراير",theme:"كلمات تبني",lang:"الإملاء الاستماعي + جمل مترابطة",psych:"الكلام المؤثر والهادئ"},
+      {m:"مارس",theme:"من التراث",lang:"نص قصصي تراثي + فهم وتعبير",psych:"الفخر بالهوية العربية"},
+      {m:"أبريل",theme:"أعبّر بحرية",lang:"الكتابة الإبداعية (إكمال قصة)",psych:"الثقة في التعبير"},
+      {m:"مايو",theme:"رحلتي",lang:"مشروع: فقرة إبداعية مصوّرة",psych:"مراجعة النمو"}
+    ]
+  },
+  {
+    id:"G4", name:"رابع", subtitle:"Intermediate 1", emoji:"🌲", color:"#1B4332", dark:"#fff",
+    equiv:"يعادل مستوى الصف الرابع الابتدائي",
+    desc:"الطفل يقرأ بطلاقة ويكتب فقرات ويحتاج تطوير التعبير والقواعد",
+    egyptRef:"منهج الصف الرابع — القراءة التحليلية والتعبير الكتابي",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["فهم نص مسموع طويل نسبياً (١٥+ جملة)","تحديد الفكرة الرئيسية والأفكار الداعمة","تدوين ملاحظات أثناء الاستماع","نقد بسيط للمحتوى المسموع"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["عرض شفهي منظم (مقدمة + تفاصيل + خاتمة)","المشاركة في نقاش مع الدفاع عن الرأي","الإلقاء بنبرة وتعبير وجداني مناسب","استخدام أدوات الربط في الكلام"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة نص ٣ فقرات بطلاقة تامة","الاستنتاج وتحليل السبب والنتيجة","الفرق بين الحقيقة والرأي في نص","✦ نصوص المنهج المصري (الصف الرابع): قصائد بسيطة ونصوص إرشادية"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["كتابة فقرتين متماسكتين (٨-١٠ جمل)","الإملاء الاستماعي لفقرة كاملة","كتابة خطاب بسيط أو رسالة","الكتابة الوصفية (وصف مكان أو شخص)"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الفاعل والمفعول به تعريفاً وتطبيقاً","النعت (الصفة والموصوف) مع الإعراب التطبيقي","أنواع الجمل (الخبرية / الإنشائية)","الضمائر المتصلة والمنفصلة"]},
+      vocab:{label:"المفردات",icon:"💬",items:["المجازات البسيطة والتشبيه","أدوات الاستنتاج والتحليل","مفردات الطبيعة والبيئة والعلوم","مفردات مستهدفة: ٤٠٠ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["المرونة النفسية: كيف أتعامل مع الفشل","الضغط الاجتماعي وكيف أقول لا","قيمة: العدل والإنصاف","قيمة إسلامية: الشكر والقناعة"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"أنا القارئ الناقد",lang:"قراءة تحليلية + فهم معمّق",psych:"التفكير النقدي والحكم العادل"},
+      {m:"سبتمبر",theme:"أصف وأعبّر",lang:"الكتابة الوصفية + النعت",psych:"الانتباه للتفاصيل الجميلة"},
+      {m:"أكتوبر",theme:"الكاتب الصغير",lang:"الفاعل والمفعول + كتابة فقرتين",psych:"صوتي له قيمة"},
+      {m:"نوفمبر",theme:"أتواصل مع العالم",lang:"كتابة الرسالة + الضمائر",psych:"التواصل الإيجابي"},
+      {m:"ديسمبر",theme:"من التاريخ",lang:"نص تاريخي + الفرق حقيقة/رأي",psych:"الفخر بالحضارة الإسلامية"},
+      {m:"يناير",theme:"أنا وأقراني",lang:"الجملة الإنشائية + حوار مكتوب",psych:"الضغط الاجتماعي ومفهوم الهوية"},
+      {m:"فبراير",theme:"الطبيعة والعلم",lang:"نصوص معلوماتية + تدوين ملاحظات",psych:"الفضول والاستكشاف"},
+      {m:"مارس",theme:"قيمي في الحياة",lang:"إملاء فقرة + تعبير كتابي قيمي",psych:"قيمي الشخصية"},
+      {m:"أبريل",theme:"بالشعر أعبّر",lang:"قصيدة بسيطة + قراءة بتعبير",psych:"الجمال والفن كغذاء للروح"},
+      {m:"مايو",theme:"رحلتي",lang:"مشروع: رسالة إلى نفسي في المستقبل",psych:"أهدافي ومستقبلي"}
+    ]
+  },
+  {
+    id:"G5", name:"خامس", subtitle:"Intermediate 2", emoji:"🎋", color:"#354F52", dark:"#fff",
+    equiv:"يعادل مستوى الصف الخامس الابتدائي",
+    desc:"يكتب ويقرأ بثقة ويحتاج تطوير الكتابة الإبداعية والأسلوب",
+    egyptRef:"منهج الصف الخامس — التعبير الإبداعي والنقدي",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["تحليل خطاب أو قصيدة مسموعة","استخلاص الرسالة الضمنية من نص","تقييم أسلوب المتحدث (واضح / مقنع / مؤثر)","الاستماع لرأي مخالف والرد عليه بأدب"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["إلقاء خطبة أو كلمة قصيرة (٢-٣ دقائق)","إدارة نقاش وطرح أسئلة محفزة","التعبير الشعري الشفهي (حفظ وإلقاء)","تقديم رأي نقدي مبرر"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة مقال قصير وتحليل حججه","التمييز بين الأساليب الأدبية","قراءة نصوص تراثية مبسطة","✦ نصوص المنهج المصري (الصف الخامس): شعر وأمثال ونصوص أدبية مبسطة"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["كتابة مقال قصير من ٣ فقرات (مقدمة + عرض + خاتمة)","الكتابة الإقناعية (رأي + حجج + خاتمة)","كتابة قصة قصيرة كاملة","مراجعة الكتابة وتصحيحها ذاتياً"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الإعراب التطبيقي (مبتدأ، خبر، فاعل، مفعول)","المضاف والمضاف إليه","أدوات الشرط البسيطة (إذا، لو، إن)","الأسلوب الخبري والإنشائي"]},
+      vocab:{label:"المفردات",icon:"💬",items:["المصطلحات الأدبية الأساسية","الأمثال العربية الشائعة ومعانيها","مفردات الإقناع والحجاج","مفردات مستهدفة: ٥٠٠ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["الثقة بالنفس في التعبير العلني","تحديد القيم الشخصية ومبادئ الحياة","قيمة: المسؤولية الشخصية والاجتماعية","قيمة إسلامية: التوكل والسعي معاً"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"أنا الكاتب",lang:"المقال القصير + المضاف والمضاف إليه",psych:"صوتي وأسلوبي الخاص"},
+      {m:"سبتمبر",theme:"آراء وحجج",lang:"الكتابة الإقناعية + أدوات الشرط",psych:"الاقتناع والتأثير"},
+      {m:"أكتوبر",theme:"الأدب العربي",lang:"نصوص أدبية + تحليل بسيط",psych:"الجمال في الكلمات"},
+      {m:"نوفمبر",theme:"قصتي الكاملة",lang:"كتابة قصة + الإعراب التطبيقي",psych:"خيالي لا حدود له"},
+      {m:"ديسمبر",theme:"أمثال وحكم",lang:"الأمثال العربية + معانيها وتوظيفها",psych:"حكمة الأجداد"},
+      {m:"يناير",theme:"أتكلم بثقة",lang:"الإلقاء + الأسلوب الخبري والإنشائي",psych:"التغلب على الخوف من الكلام"},
+      {m:"فبراير",theme:"أراجع نفسي",lang:"مراجعة الكتابة ذاتياً + التصحيح",psych:"المرونة والنمو"},
+      {m:"مارس",theme:"الإسلام والحضارة",lang:"نصوص تراثية مبسطة + تعبير",psych:"قيمي ومبادئي"},
+      {m:"أبريل",theme:"ناقد صغير",lang:"قراءة نقدية + كتابة تعليق",psych:"التفكير المستقل"},
+      {m:"مايو",theme:"رحلتي",lang:"مشروع: مجلة صفية صغيرة",psych:"التعاون والإنجاز المشترك"}
+    ]
+  },
+  {
+    id:"G6", name:"سادس", subtitle:"Advanced", emoji:"🌳", color:"#D8F3DC", dark:"#1B4332",
+    equiv:"يعادل مستوى الصف السادس الابتدائي فأكثر",
+    desc:"مستوى متقدم — يكتب بأسلوب ويقرأ نقدياً ويتعامل مع النصوص الأدبية",
+    egyptRef:"منهج الصف السادس — الأدب والتعبير الراقي",
+    skills:{
+      listening:{label:"الاستماع",icon:"👂",items:["تحليل خطاب من حيث المضمون والأسلوب","ربط المعلومات المسموعة بمعرفة سابقة","تقييم موضوعي لما يُسمع","الاستماع لنقاشات وتقديم ملخص دقيق"]},
+      speaking:{label:"المحادثة والتعبير",icon:"🗣️",items:["خطبة أو عرض تقديمي (٣-٥ دقائق) بأسلوب راقٍ","إدارة نقاش أكاديمي مع مراعاة الآداب","التعبير الشعري: حفظ وتحليل قصيدة","التعبير عن مواقف معقدة بلغة دقيقة"]},
+      reading:{label:"القراءة",icon:"📖",items:["قراءة نصوص أدبية متنوعة (قصة، مقال، شعر)","التحليل الأدبي: الصورة البيانية والأسلوب","قراءة نقدية مع إبداء الرأي المسبّب","✦ نصوص المنهج المصري (الصف السادس): نصوص أدبية وشعرية مع التحليل"]},
+      writing:{label:"الكتابة",icon:"✍️",items:["كتابة مقال متكامل (مقدمة + عرض + خاتمة) بأسلوب راقٍ","الكتابة الإبداعية: قصيدة أو قصة قصيرة","الكتابة الانعكاسية: يوميات ومراجعة الذات","توظيف الصور الأدبية في الكتابة"]},
+      grammar:{label:"القواعد",icon:"📝",items:["الإعراب الكامل للجملة الاسمية والفعلية","أنواع الخبر (مفرد، جملة، شبه جملة)","الأفعال الخمسة وإعرابها","أساليب التوكيد والاستثناء"]},
+      vocab:{label:"المفردات",icon:"💬",items:["المصطلحات النقدية والأدبية","الاشتقاق اللغوي البسيط (الجذر وتصريفاته)","التوسع في المجاز والاستعارة","مفردات مستهدفة: ٦٠٠+ كلمة للمستوى"]},
+      psych:{label:"الجانب النفسي / القيمي",icon:"🌿",items:["بناء الهوية الثقافية المتكاملة","التعامل مع ضغوط المراهقة المبكرة بحكمة","قيمة: المبادرة والقيادة الإيجابية","قيمة إسلامية: الإخلاص في العمل والنية"]}
+    },
+    months:[
+      {m:"أغسطس",theme:"من أنا فعلاً؟",lang:"إعراب الجملة الاسمية + مقال الهوية",psych:"هويتي المتكاملة"},
+      {m:"سبتمبر",theme:"الأدب والحياة",lang:"تحليل نص أدبي + الصور البيانية",psych:"الأدب مرآة الحياة"},
+      {m:"أكتوبر",theme:"أكتب بأسلوبي",lang:"المقال المتكامل + الاشتقاق اللغوي",psych:"صوتي الأدبي الفريد"},
+      {m:"نوفمبر",theme:"الشعر والجمال",lang:"قصيدة + تحليل وإلقاء + الأفعال الخمسة",psych:"الإحساس بالجمال"},
+      {m:"ديسمبر",theme:"قراءة نقدية",lang:"قراءة نقدية + رأي مسبّب + أنواع الخبر",psych:"التفكير المستقل والناضج"},
+      {m:"يناير",theme:"قائد صغير",lang:"الخطبة + أساليب التوكيد",psych:"القيادة بالقدوة"},
+      {m:"فبراير",theme:"أيام من حياتي",lang:"الكتابة الانعكاسية + اليوميات الأدبية",psych:"الوعي الذاتي العميق"},
+      {m:"مارس",theme:"التراث الإسلامي",lang:"نصوص أدبية إسلامية + تحليل وتعبير",psych:"الإخلاص والنية الصافية"},
+      {m:"أبريل",theme:"الإبداع والخيال",lang:"قصة قصيرة إبداعية كاملة",psych:"المبادرة والإبداع"},
+      {m:"مايو",theme:"رحلتي تكتمل",lang:"مشروع نهائي: ديوان صغير أو مجموعة قصصية",psych:"من كنت ومن أصبحت"}
+    ]
+  }
+];
+
+const skillOrder = ["listening","speaking","reading","writing","grammar","vocab","psych"];
+const skillColors = {listening:"#AED9E0",speaking:"#B7E4C7",reading:"#D4C1EC",writing:"#FFE8A3",grammar:"#FFDDD2",vocab:"#C7EFCF",psych:"#F9C6BB"};
+
+let activeLevel = "KG";
+let activeTab = "skills";
+let expandedSkill = null;
+
+function getLevel() { return levels.find(l => l.id === activeLevel); }
+
+function renderLevelBtns() {
+  const container = document.getElementById("levelBtns");
+  container.innerHTML = levels.map(l => `
+    <button class="level-btn" onclick="switchLevel('${l.id}')"
+      style="background:${activeLevel===l.id?l.color:'#F5F5F5'};color:${activeLevel===l.id?l.dark:'#555'};
+      box-shadow:${activeLevel===l.id?'0 3px 10px '+l.color+'66':'none'}">
+      <span class="emoji">${l.emoji}</span>${l.name}
+    </button>`).join('');
+}
+
+function renderLevelCard() {
+  const l = getLevel();
+  document.getElementById("levelCard").innerHTML = `
+    <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem">
+      <span style="font-size:2rem">${l.emoji}</span>
+      <div>
+        <h2>مستوى ${l.name} <span style="opacity:0.7;font-size:0.8rem;font-weight:400">(${l.subtitle})</span></h2>
+        <p class="sub">${l.equiv}</p>
+      </div>
+    </div>
+    <p class="desc">📌 ${l.desc}</p>
+    <p class="egypt">🇪🇬 مرجع المنهج المصري: ${l.egyptRef}</p>`;
+  document.getElementById("levelCard").style.background = l.color;
+  document.getElementById("levelCard").style.color = l.dark;
+}
+
+function renderTabs() {
+  const l = getLevel();
+  document.getElementById("tabsRow").innerHTML = [["skills","🎯 المهارات التفصيلية"],["monthly","📅 الخطة الشهرية"]].map(([tab,label]) => `
+    <button class="tab-btn" onclick="switchTab('${tab}')"
+      style="background:${activeTab===tab?l.color:'transparent'};color:${activeTab===tab?l.dark:'#555'}">
+      ${label}
+    </button>`).join('');
+}
+
+function renderSkills() {
+  const l = getLevel();
+  const panel = document.getElementById("skillsPanel");
+  panel.innerHTML = skillOrder.map(sk => {
+    const s = l.skills[sk];
+    const isOpen = expandedSkill === sk;
+    const itemsHtml = s.items.map(item => {
+      const isEgypt = item.startsWith("✦");
+      return `<div class="skill-item">
+        <span class="skill-dot">•</span>
+        <span${isEgypt?' class="egypt-item"':''}>${item}</span>
+      </div>`;
+    }).join('');
+    return `
+      <div class="skill-card" style="border:1px solid ${skillColors[sk]}">
+        <button class="skill-header" onclick="toggleSkill('${sk}')"
+          style="background:${isOpen?skillColors[sk]:'#fff'}">
+          <span>${s.icon} ${s.label}</span>
+          <span class="skill-arrow">${isOpen?'▲':'▼'}</span>
+        </button>
+        <div class="skill-body${isOpen?' open':''}" style="border-top:1px solid ${skillColors[sk]}">
+          ${itemsHtml}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderMonthly() {
+  const l = getLevel();
+  const borderColor = l.color === "#D8F3DC" ? "#52B788" : l.color;
+  document.getElementById("monthlyPanel").innerHTML = l.months.map((m,i) => `
+    <div class="month-card" style="border-right:4px solid ${borderColor}">
+      <div class="month-header">
+        <div class="month-num" style="background:${l.color};color:${l.dark}">${i+1}</div>
+        <div>
+          <span class="month-name">${m.m}</span>
+          <span class="month-theme">• ${m.theme}</span>
+        </div>
+      </div>
+      <div class="month-tags">
+        <div class="tag">
+          <span class="tag-label tag-lang">📖 لغة</span>
+          <span class="tag-text">${m.lang}</span>
+        </div>
+        <div class="tag">
+          <span class="tag-label tag-psych">🌿 نفسي</span>
+          <span class="tag-text">${m.psych}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function switchLevel(id) {
+  activeLevel = id; activeTab = "skills"; expandedSkill = null;
+  renderAll();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById("skillsPanel").style.display = tab==="skills"?"block":"none";
+  document.getElementById("monthlyPanel").style.display = tab==="monthly"?"block":"none";
+  renderTabs();
+}
+
+function toggleSkill(sk) {
+  expandedSkill = expandedSkill === sk ? null : sk;
+  renderSkills();
+}
+
+function renderAll() {
+  renderLevelBtns();
+  renderLevelCard();
+  renderTabs();
+  renderSkills();
+  renderMonthly();
+  document.getElementById("skillsPanel").style.display = "block";
+  document.getElementById("monthlyPanel").style.display = "none";
+}
+
+renderAll();
+</script>
+</body>
+</html>
